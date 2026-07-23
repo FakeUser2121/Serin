@@ -16,7 +16,7 @@ from typing import Any, cast
 from serin.d1_5_ops_tooling.d2_1_control_panel.d3_1_panel_panels.d4_1_panel_control import (
     register_control_routes,
 )
-from serin.d1_5_ops_tooling.d2_1_control_panel.d3_1_panel_panels.d4_2_panel_voice import (
+from serin.d1_5_ops_tooling.d2_1_control_panel.d3_1_panel_panels.d4_2_voice_routes import (
     register_voice_routes,
 )
 from serin.d1_5_ops_tooling.d2_1_control_panel.d3_2_panel_server.d4_3_server_state import (
@@ -31,6 +31,9 @@ from serin.d1_5_ops_tooling.d2_1_control_panel.d3_2_panel_server.d4_3_server_sta
     bot_state,
     get_gpu_vram_usage,
     make_json_safe,
+)
+from serin.d1_5_ops_tooling.d2_1_control_panel.d3_2_panel_server.d4_7_memory_routes import (
+    register_memory_routes,
 )
 from serin.d1_5_ops_tooling.d2_1_control_panel.d3_4_panel_routes import (
     register_enhanced_routes,
@@ -81,3 +84,4 @@ register_enhanced_routes(app, bot_state, broadcast_event)
 
 register_control_routes(cast(Any, app))
 register_voice_routes(cast(Any, app))
+register_memory_routes(app, bot_state, broadcast_event)
